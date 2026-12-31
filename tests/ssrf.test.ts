@@ -375,7 +375,10 @@ describe("SSRF & DNS Rebinding Mitigation", () => {
 
         it("keeps valid comma-separated ports, including boundaries", () => {
             setPorts("80, 443, 1, 65535");
-            assert.deepEqual([...getAllowedOutboundPorts()].sort((a, b) => a - b), [1, 80, 443, 65535]);
+            assert.deepEqual(
+                [...getAllowedOutboundPorts()].sort((a, b) => a - b),
+                [1, 80, 443, 65535]
+            );
         });
 
         it("rejects partially numeric tokens instead of truncating them", () => {
@@ -390,12 +393,18 @@ describe("SSRF & DNS Rebinding Mitigation", () => {
 
         it("falls back to 80, 443 when no token is valid", () => {
             setPorts("80abc, 0, 70000");
-            assert.deepEqual([...getAllowedOutboundPorts()].sort((a, b) => a - b), [80, 443]);
+            assert.deepEqual(
+                [...getAllowedOutboundPorts()].sort((a, b) => a - b),
+                [80, 443]
+            );
         });
 
         it("falls back to 80, 443 when unset", () => {
             setPorts(undefined);
-            assert.deepEqual([...getAllowedOutboundPorts()].sort((a, b) => a - b), [80, 443]);
+            assert.deepEqual(
+                [...getAllowedOutboundPorts()].sort((a, b) => a - b),
+                [80, 443]
+            );
         });
     });
 });
